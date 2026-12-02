@@ -1,18 +1,17 @@
+
 services:
   frontend:
-    build: ./sefaz-gateway-frontend
+    image: santanaapgs/sefaz-frontend:latest
+    container_name: sefaz-frontend
     ports:
       - "4200:80"
     depends_on:
       - mock-server
+    restart: unless-stopped
 
   mock-server:
-    image: mockserver/mockserver:mockserver-5.15.0
+    image: santanaapgs/sefaz-mockserver:latest
     container_name: meu_mockserver
-    user: root
     ports:
       - "1080:1080"
-    environment:
-      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/initializerJson.json
-    volumes:
-      - ./gateway-sefaz-mockserver/config:/config
+    restart: unless-stopped
